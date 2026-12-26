@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131d">
+    <meta name="description" content="A lightweight root-cause analysis agent for Jira issues and bug recordings.">
+    <link rel="icon" href="data:,">
+    <title>Traceback — Root Cause Agent</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Traceback home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>traceback<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-label"><span class="status-dot"></span> Local demo</div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ROOT CAUSE ANALYSIS</div>
+        <h1>Find the why<br>behind the <span class="accent">bug.</span></h1>
+        <p class="intro-copy">Give the agent a Jira ticket or a bug recording. Get a clear diagnosis, evidence, and a practical next step.</p>
+        <div class="privacy-note">
+          <span class="lock-icon" aria-hidden="true">◇</span>
+          <span>Everything stays in your browser. No data is uploaded.</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Root cause analysis workspace">
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="step-label"><span>01</span> ADD YOUR EVIDENCE</div>
+              <h2>Start with a bug report</h2>
+            </div>
+            <button class="text-button" id="load-sample" type="button">Load sample <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Evidence type">
+            <button class="tab is-active" id="ticket-tab" type="button" role="tab" aria-selected="true" aria-controls="ticket-panel">Jira ticket</button>
+            <button class="tab" id="recording-tab" type="button" role="tab" aria-selected="false" aria-controls="recording-panel" tabindex="-1">Recording</button>
+          </div>
+
+          <div id="ticket-panel" class="tab-panel" role="tabpanel" aria-labelledby="ticket-tab">
+            <label class="field-label" for="ticket-title">Issue title</label>
+            <input id="ticket-title" class="text-input" type="text" autocomplete="off" placeholder="What went wrong?">
+            <label class="field-label" for="ticket-details">Description, error message, or reproduction steps</label>
+            <textarea id="ticket-details" class="text-area" rows="8" placeholder="Paste the Jira description, logs, or steps to reproduce..."></textarea>
+          </div>
+
+          <div id="recording-panel" class="tab-panel" role="tabpanel" aria-labelledby="recording-tab" hidden>
+            <label class="upload-zone" for="recording-file">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span class="upload-title">Choose a recording</span>
+              <span class="upload-caption">Audio or video · stays on this device</span>
+              <span class="upload-filename" id="upload-filename">No file selected</span>
+            </label>
+            <input id="recording-file" class="visually-hidden" type="file" accept="audio/*,video/*">
+            <div id="recording-preview" class="recording-preview" hidden>
+              <video id="video-player" controls hidden></video>
+              <audio id="audio-player" controls hidden></audio>
+            </div>
+            <label class="field-label" for="recording-notes">Transcript or observations</label>
+            <textarea id="recording-notes" class="text-area" rows="5" placeholder="Describe what happens in the recording, or paste its transcript and any console errors..."></textarea>
+            <p class="hint">The demo can play your recording, but does not transcribe or interpret its audio/video. Add notes so the agent has evidence to analyze.</p>
+          </div>
+
+          <div class="panel-footer">
+            <span class="input-hint"><span class="keyboard-icon" aria-hidden="true">↵</span> Your evidence is analyzed locally</span>
+            <button class="analyze-button" id="analyze-button" type="button">
+              <span>Analyze bug</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel result-panel" aria-live="polite" aria-atomic="false">
+          <div class="panel-heading result-heading">
+            <div>
+              <div class="step-label"><span>02</span> AGENT FINDINGS</div>
+              <h2 id="result-title">Your diagnosis awaits</h2>
+            </div>
+            <span class="result-mark" aria-hidden="true">✳</span>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-core">?</span>
+            </div>
+            <p>Share a Jira ticket or recording notes, then run the analysis to see what may be causing the bug.</p>
+          </div>
+          <div id="analysis-result" class="analysis-result" hidden>
+            <div class="confidence-row">
+              <span class="confidence-label">CONFIDENCE</span>
+              <span class="confidence-value" id="confidence-value"></span>
+            </div>
+            <div class="diagnosis-block">
+              <span class="result-label">LIKELY ROOT CAUSE</span>
+              <p id="root-cause"></p>
+            </div>
+            <div class="evidence-block">
+              <span class="result-label">SUPPORTING EVIDENCE</span>
+              <ul id="evidence-list"></ul>
+            </div>
+            <div class="fix-block">
+              <span class="result-label">SUGGESTED NEXT STEP</span>
+              <p id="suggested-fix"></p>
+              <pre id="code-fix" hidden><code></code></pre>
+            </div>
+            <p class="disclaimer">This local demo uses simple text patterns. Verify the diagnosis against your code and logs.</p>
+          </div>
+        </div>
+      </section>
+      <footer class="footer"><span>TRACEBACK AGENT</span><span>Evidence in. Clarity out.</span></footer>
+    </main>
+  </body>
+</html>
